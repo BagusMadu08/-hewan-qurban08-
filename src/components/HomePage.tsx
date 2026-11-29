@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowRight, CheckCircle2, Circle, RotateCcw } from 'lucide-react';
 import { IMAGES, MENU_SECTIONS, PartKey, SectionId } from '../data/qurbanData';
 
@@ -12,6 +13,7 @@ export function HomePage({
   onNavigate,
   onResetProgress,
 }: HomePageProps) {
+  const [heroAnimal, setHeroAnimal] = useState<'kambing' | 'sapi'>('kambing');
   const completedCount = Object.values(completedParts).filter(Boolean).length;
   const allCompleted = completedCount === MENU_SECTIONS.length;
 
@@ -90,22 +92,79 @@ export function HomePage({
           </div>
         </div>
 
-        {/* Hero Visual */}
-        <div className="lg:col-span-5 relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[280px] lg:min-h-full">
-          <img
-            src={IMAGES.heroGoatAnatomy}
-            alt="Ilustrasi anatomi kambing qurban yang sehat meliputi struktur rangka, gigi, jantung, dan sistem pencernaan rumen"
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/25 to-transparent" />
-          <div className="absolute bottom-0 inset-x-0 p-6 text-white space-y-1.5">
-            <p className="text-xs font-medium text-emerald-300">
-              Sains Biologi · Fiqih Qurban · Matematika Efisiensi
-            </p>
-            <p className="font-display text-lg font-semibold leading-snug">
-              Sehat Secara Medis, Sah Secara Syariat, Tepat Secara Perhitungan
-            </p>
+        {/* Hero Visual: Anatomi Kambing & Anatomi Sapi */}
+        <div className="lg:col-span-5 flex flex-col bg-white rounded-2xl overflow-hidden border border-slate-200">
+          <div className="relative flex-1 min-h-[260px] bg-[#203736]">
+            <img
+              src={
+                heroAnimal === 'kambing'
+                  ? IMAGES.heroGoatAnatomy
+                  : IMAGES.heroCowAnatomy
+              }
+              alt={
+                heroAnimal === 'kambing'
+                  ? 'Ilustrasi anatomi kambing qurban yang sehat meliputi struktur rangka, gigi, jantung, dan sistem pencernaan rumen'
+                  : 'Ilustrasi anatomi sapi qurban yang sehat meliputi struktur rangka, gigi, jantung, paru-paru, dan sistem pencernaan rumen'
+              }
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+            <div className="absolute bottom-0 inset-x-0 p-5 text-white space-y-1">
+              <p className="text-xs font-medium text-emerald-300">
+                {heroAnimal === 'kambing'
+                  ? 'Anatomi Kambing Qurban · Usia Min. 1 Tahun'
+                  : 'Anatomi Sapi Qurban · Usia Min. 2 Tahun'}
+              </p>
+              <p className="font-display text-base sm:text-lg font-semibold leading-snug">
+                Sehat Secara Medis, Sah Secara Syariat, Tepat Secara Perhitungan
+              </p>
+            </div>
+          </div>
+
+          {/* Interactive Species Visual Switcher */}
+          <div className="p-3 bg-slate-50 border-t border-slate-200 grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={() => setHeroAnimal('kambing')}
+              className={`flex items-center gap-2.5 p-2 rounded-xl border text-left transition-colors cursor-pointer ${
+                heroAnimal === 'kambing'
+                  ? 'bg-white border-emerald-600 text-slate-900 shadow-sm'
+                  : 'bg-slate-100/70 border-slate-200 text-slate-600 hover:bg-white'
+              }`}
+            >
+              <img
+                src={IMAGES.heroGoatAnatomy}
+                alt="Pratinjau anatomi kambing"
+                referrerPolicy="no-referrer"
+                className="w-12 h-9 rounded-lg object-cover shrink-0 bg-[#203736]"
+              />
+              <div className="min-w-0">
+                <p className="text-xs font-semibold truncate">Anatomi Kambing</p>
+                <p className="text-[11px] text-slate-500 truncate">Poel ≥ 1 thn</p>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setHeroAnimal('sapi')}
+              className={`flex items-center gap-2.5 p-2 rounded-xl border text-left transition-colors cursor-pointer ${
+                heroAnimal === 'sapi'
+                  ? 'bg-white border-emerald-600 text-slate-900 shadow-sm'
+                  : 'bg-slate-100/70 border-slate-200 text-slate-600 hover:bg-white'
+              }`}
+            >
+              <img
+                src={IMAGES.heroCowAnatomy}
+                alt="Pratinjau anatomi sapi"
+                referrerPolicy="no-referrer"
+                className="w-12 h-9 rounded-lg object-cover shrink-0 bg-[#203736]"
+              />
+              <div className="min-w-0">
+                <p className="text-xs font-semibold truncate">Anatomi Sapi</p>
+                <p className="text-[11px] text-slate-500 truncate">Poel ≥ 2 thn</p>
+              </div>
+            </button>
           </div>
         </div>
       </section>

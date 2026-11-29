@@ -5,6 +5,7 @@ export type PartKey = 'part1' | 'part2' | 'part3' | 'part4';
 export const IMAGES = {
   heroMeadow: '/src/assets/images/hero_qurban_meadow_1795923755635.jpg',
   heroGoatAnatomy: '/src/assets/images/hero_anatomi_kambing_menarik_1795924331533.jpg',
+  heroCowAnatomy: '/src/assets/images/hero_anatomi_sapi_menarik_1795926654207.jpg',
   goatAnatomy: '/src/assets/images/anatomi_kambing_diagram_1795923756649.jpg',
   cowAnatomy: '/src/assets/images/anatomi_sapi_diagram_1795923757018.jpg',
   teethPoel: '/src/assets/images/pemeriksaan_gigi_poel_1795923757133.jpg',
